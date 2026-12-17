@@ -120,6 +120,12 @@ flowchart LR
 - Python v3.11+
 - Git
 
+### Clone
+```bash
+git clone https://github.com/Shambhavi500/Aira.git
+cd Aira
+```
+
 ### Backend Setup
 1. Navigate to the `backend` directory.
 2. Create and activate a Python virtual environment.
@@ -151,3 +157,34 @@ To run live integration tests with Gemini (requires `GEMINI_API_KEY`):
 ```bash
 npm run test:gemini
 ```
+
+## Project Structure
+
+```
+Aira/
+├── backend/
+│   ├── app/
+│   │   ├── api/          # FastAPI routes (cases, invoices, metrics, recovery)
+│   │   ├── ai/           # Gemini and mock AI providers
+│   │   ├── policy/       # Policy Governor (deterministic business rules)
+│   │   ├── recovery/     # Recovery workflow engine
+│   │   ├── simulator/    # Execution simulator
+│   │   ├── models/       # SQLAlchemy models
+│   │   ├── seed/         # Seed data
+│   │   └── core/         # Config and shared utilities
+│   ├── scripts/          # Seeding, dataset validation, backend verification
+│   ├── tests/            # Pytest suites
+│   └── enrich_db.py      # Generate and seed the database
+├── frontend/             # React 19 + TypeScript + Vite command center
+├── scripts/              # Local CI runners
+└── docs/                 # Data architecture and bug audit notes
+```
+
+## Documentation
+
+- [Data Architecture](docs/DATA_ARCHITECTURE.md)
+- [Bug Audit](docs/BUG_AUDIT.md)
+
+## License
+
+Released under the [MIT License](LICENSE).
